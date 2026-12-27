@@ -18,7 +18,7 @@ unsafe fn read_string(ptr: *mut c_char) -> String {
 pub fn fetch(token: String) -> Option<AdCard> {
     let token = CString::new(token).ok()?;
     let client = CString::new("ram-control-windows").ok()?;
-    let ad = adviverse_desktop_native::adviverse_fetch_ad(
+    let ad = adviverse::adviverse_fetch_ad(
         token.as_ptr(), std::ptr::null(), std::ptr::null(), std::ptr::null(),
         client.as_ptr(), std::ptr::null(), 2500,
     );
@@ -35,18 +35,18 @@ pub fn fetch(token: String) -> Option<AdCard> {
             impression_url: read_string(a.impression_url),
         }
     };
-    adviverse_desktop_native::adviverse_free_ad(ad);
+    adviverse::adviverse_free_ad(ad);
     if result.text.is_empty() { None } else { Some(result) }
 }
 
 pub fn impression(url: &str) {
     if let Ok(url) = CString::new(url) {
-        adviverse_desktop_native::adviverse_fire_impression(url.as_ptr());
+        adviverse::adviverse_fire_impression(url.as_ptr());
     }
 }
 
 pub fn click(url: &str) {
     if let Ok(url) = CString::new(url) {
-        adviverse_desktop_native::adviverse_open_click(url.as_ptr());
+        adviverse::adviverse_open_click(url.as_ptr());
     }
 }
