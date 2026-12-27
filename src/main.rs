@@ -94,7 +94,7 @@ fn set_autostart(enabled: bool) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 fn load_ad_token() -> String {
-    RegKey::predef(HKEY_CURRENT_USER).open_subkey("Software\\RAMControl").and_then(|k| k.get_value("AdviverseToken")).unwrap_or_default()
+    RegKey::predef(HKEY_CURRENT_USER).open_subkey("Software\\RAMControl").and_then(|k| k.get_value("AdviverseToken")).unwrap_or_else(|_| "tk_87eaad012f0c004b5e".to_string())
 }
 fn save_ad_token(token: &str) -> Result<(), Box<dyn std::error::Error>> {
     let (key, _) = RegKey::predef(HKEY_CURRENT_USER).create_subkey("Software\\RAMControl")?;
@@ -159,7 +159,7 @@ impl eframe::App for RamControl {
             ui.horizontal(|ui| { ui.strong("Монетизация"); ui.label(egui::RichText::new("Реклама Adviverse").small().weak()); });
             ui.horizontal(|ui| {
                 ui.label("Serve token:");
-                ui.add(egui::TextEdit::singleline(&mut self.ad_token).password(true).desired_width(250.0).hint_text("ts_…"));
+                ui.add(egui::TextEdit::singleline(&mut self.ad_token).password(true).desired_width(250.0).hint_text("tk_… / ts_…"));
                 if ui.button("Сохранить и загрузить").clicked() {
                     match save_ad_token(&self.ad_token) {
                         Ok(()) => {
