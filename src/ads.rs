@@ -33,7 +33,8 @@ pub fn fetch(token: String) -> Option<AdCard> {
         .query("tag", &token)
         .call()
         .ok()?;
-    let ad: AdResponse = response.into_json().ok()?;
+    let body = response.into_string().ok()?;
+    let ad: AdResponse = serde_json::from_str(&body).ok()?;
     let text = ad.text.filter(|s| !s.trim().is_empty())?;
     Some(AdCard {
         label: ad.label.unwrap_or_else(|| "ad".to_string()),
